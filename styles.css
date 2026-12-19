@@ -1,0 +1,21 @@
+:root {
+    --blue-200: hsl(193, 38%, 86%);
+    --green-300: hsl(150, 100%, 66%);
+    --blue-600: hsl(217, 19%, 38%);
+    --blue-900: hsl(217, 19%, 24%);
+    --blue-950: hsl(218, 23%, 16%);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--blue-950);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 1rem;
+}
+
+main {
+    background-color: var(--blue-900);
+    height: 10rem;
+    width: 10rem;
+}
