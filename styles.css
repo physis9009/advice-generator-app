@@ -11,8 +11,10 @@ body {
     background-color: var(--blue-950);
     box-sizing: border-box;
     margin: 0;
-    padding: 8rem 1rem 0;
     font-family: 'Manrope', sans-serif;
+
+    /* 随视窗宽度变化动态调整padding, 实现响应式设计 */
+    padding: clamp(8rem, 6rem + 2vw, 9.5rem) clamp(1rem, 0.5rem + 1.5vw, 2rem) 0;
 }
 
 main {
@@ -57,13 +59,47 @@ main > picture {
     display: flex;
     justify-content: center;
     align-items: center;
-
+    
+    /* 使得dice贴合下边沿正中位置 */
     position: absolute;
     bottom: 0;
     left: 50%;
+    /* 使用translate实现位置平移 */
     transform: translate(-50%, 50%);
+
+    box-shadow: 0 0 0 transparent;
+    /* 增加渐变效果 */
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
 }
 
-@media (min-width: 400px) {
+.dice:hover {
+    box-shadow: 0 0 2rem var(--green-300);
+    transform: translate(-50%, 50%) scale(1.05);
+}
 
+@media (min-width: 500px) {
+    /* 随视窗宽度变化动态调整padding, 实现响应式设计 */
+    body {
+        padding-block-start: clamp(10rem, 8rem + 6vw, 16rem);
+        padding-inline: clamp(2rem, -19.75rem + 53vw, 32rem);
+        padding-block-end: 0;
+    }
+
+    main {
+        border-radius: 1rem;
+        padding: 2.125rem 2rem 0.5rem;
+    }
+
+    main > h1 {
+        font-size: 0.75rem;
+    }
+
+    main > p {
+        font-size: 1.6rem;
+        margin-block-end: 2.875rem;
+    }
+
+    .dice:hover {
+        cursor: pointer;
+    }
 }
